@@ -66,3 +66,32 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Frontend dependencies and build output
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# Runtime storage (keep the directory in Git)
+/data/**
+!/data/.gitkeep
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local development files
+*.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
