@@ -1,0 +1,86 @@
+.adminPage {
+  min-height: 100dvh;
+  padding: 0 5vw 64px;
+  background: var(--paper);
+}
+.adminTop,
+.adminTop a,
+.adminNote,
+.adminLock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.adminTop {
+  height: 82px;
+  max-width: 1300px;
+  margin: auto;
+  justify-content: space-between;
+}
+.adminPanel {
+  margin: clamp(26px, 7vh, 100px) auto 0;
+  width: min(100%, 464px);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 14px 50px #193c3910;
+}
+.adminArt {
+  aspect-ratio: 3;
+  background: url('/valley.png') center/cover;
+}
+.adminBody {
+  padding: 32px 36px;
+}
+.adminBody h1 {
+  font-size: 38px;
+  color: var(--ink);
+  text-align: left;
+  margin: 0 0 12px;
+}
+.adminBody .primary {
+  width: 100%;
+  margin: 24px 0 18px;
+  min-height: 48px;
+}
+.adminBody summary {
+  color: var(--teal);
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+.adminBody code {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.adminNote {
+  font-size: 13px;
+  justify-content: center;
+  color: var(--muted);
+  padding: 18px 22px;
+  border-top: 1px solid var(--line);
+}
+.adminNote svg {
+  flex-shrink: 0;
+}
+.adminLock {
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .adminLock span {
+    display: none;
+  }
+  .adminBody {
+    padding: 25px;
+  }
+  .adminBody h1 {
+    font-size: 32px;
+  }
+  .adminTop {
+    height: 66px;
+  }
+  .adminNote {
+    font-size: 12px;
+  }
+}
