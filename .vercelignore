@@ -1,0 +1,15 @@
+data/
+**/build/
+**/build-*/
+**/node_modules/
+frontend/dist/
+native/
+.git/
+.vscode/
+docs/
+*.key
+*.log
+*.pem
+.env*
+**/.env*
+scripts/*.ps1
