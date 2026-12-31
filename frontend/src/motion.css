@@ -1,0 +1,185 @@
+/* Keep timing comparisons on one shared scale. */
+.comparison {
+  max-width: 32rem;
+  margin-top: 16px;
+}
+.comparison > div {
+  margin-bottom: 12px;
+}
+.comparison > div p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 6px;
+}
+.comparison .track {
+  overflow: hidden;
+  background: var(--line);
+  border-radius: 4px;
+}
+.comparison > div:first-child i {
+  background: var(--teal);
+}
+.comparison > p:last-child {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.trace i {
+  border-radius: 4px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes highlight {
+  from {
+    background-color: transparent;
+  }
+}
+@keyframes measure {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes reader {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+}
+@keyframes dismiss {
+  to {
+    opacity: 0;
+    transform: translateY(5px) scale(0.995);
+  }
+}
+@keyframes dimOut {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pulse {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--edge) 26%, transparent);
+  }
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-out: cubic-bezier(0.22, 0.75, 0.28, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 240ms;
+    animation-timing-function: ease-in-out;
+  }
+  nav::after {
+    transition:
+      transform 265ms var(--ease-out),
+      width 245ms var(--ease-out);
+  }
+  .landscape::before {
+    transform: var(--drift, none);
+    transition: transform 480ms ease-out;
+  }
+  .content {
+    animation: appear 260ms var(--ease-out) backwards;
+  }
+  .hero .searchBox {
+    animation: appear 320ms var(--ease-out) backwards;
+  }
+  .searchBox {
+    transition:
+      scale 180ms var(--ease-out),
+      box-shadow 180ms ease;
+  }
+  .searchBox:focus-within {
+    scale: 1.012;
+  }
+  .suggestions,
+  .trace {
+    animation: appear 170ms var(--ease-out);
+  }
+  .go svg,
+  .summary svg:last-child {
+    transition: transform 180ms var(--ease-out);
+  }
+  .go:hover svg {
+    transform: translateX(2px);
+  }
+  .results article {
+    animation: appear 245ms var(--ease-out) backwards;
+  }
+  .results mark {
+    animation: highlight 320ms ease-out;
+  }
+  .cards article {
+    transition: transform 180ms var(--ease-out);
+  }
+  @media (hover: hover) {
+    .cards article:has(.card:hover) {
+      transform: translateY(-3px);
+    }
+    .cards .card:hover {
+      box-shadow: 0 8px 21px #15383218;
+    }
+  }
+  dialog[open] {
+    animation: reader 225ms var(--ease-out);
+  }
+  dialog[open]::backdrop {
+    animation: fade 200ms ease-out;
+  }
+  dialog[open].leaving {
+    animation: dismiss 155ms ease-in forwards;
+  }
+  dialog[open].leaving::backdrop {
+    animation: dimOut 155ms ease-in forwards;
+  }
+  .trace i {
+    transform-origin: left;
+    animation: measure 440ms var(--ease-out) backwards;
+  }
+  .trace li {
+    animation-duration: 300ms;
+  }
+  .mapNode .arrival {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    animation: pulse 420ms ease-out;
+    pointer-events: none;
+  }
+  .graphEdges path[marker-end] {
+    transition:
+      stroke 160ms,
+      stroke-width 160ms,
+      opacity 180ms;
+  }
+  .mapNode {
+    transition:
+      box-shadow 150ms,
+      opacity 180ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}
