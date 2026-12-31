@@ -1,0 +1,424 @@
+.graph {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(310px, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  margin-top: 24px;
+  --edge: #105954;
+  --faint: #a0bfba;
+  --board: #edf5f1;
+  --dot: #c7ded6;
+  --node: white;
+  --start: #c24618;
+}
+[data-theme='dark'] .graph {
+  --board: #1a3536;
+  --dot: #30504e;
+  --edge: #92dfce;
+  --faint: #537979;
+  --node: #193032;
+}
+.map {
+  background-color: var(--board);
+  background-image: radial-gradient(circle, var(--dot) 0.8px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  height: clamp(540px, 68vh, 670px);
+  user-select: none;
+  align-self: start;
+}
+.map.expanded,
+.map:fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 80;
+  border-radius: 0;
+}
+body:has(.map.expanded) {
+  overflow: hidden;
+}
+.mapTop,
+.mapBottom,
+.mapTools,
+.graphModes,
+.mapKey,
+.mapKey span,
+.graphSource,
+.graphDestination,
+.graphSummary,
+.graphPager {
+  display: flex;
+  align-items: center;
+}
+.mapTop,
+.mapBottom {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  justify-content: space-between;
+  z-index: 3;
+  pointer-events: none;
+}
+.mapTop {
+  top: 16px;
+}
+.mapBottom {
+  bottom: -41px;
+}
+.mapTools,
+.graphModes,
+.mapTop > button {
+  pointer-events: auto;
+}
+.mapTools {
+  gap: 6px;
+}
+.mapTools button,
+.mapTop > button,
+.graphModes {
+  background: var(--node);
+  border: 1px solid color-mix(in srgb, var(--edge) 30%, transparent);
+  border-radius: 8px;
+  color: var(--teal);
+}
+.mapTools button,
+.mapTop > button {
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+}
+.mapTools button:disabled,
+.graphPager button:disabled {
+  cursor: default;
+}
+.graphModes button {
+  padding: 0 13px;
+  height: 33px;
+  font-size: 13px;
+  font-weight: 650;
+  border-radius: 7px;
+}
+.graphModes button[aria-pressed='true'],
+.mapTop > button:hover,
+.mapTools button:enabled:hover {
+  color: var(--node);
+  background: var(--edge);
+}
+.mapKey {
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.mapKey span {
+  gap: 6px;
+}
+.mapKey i {
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  background: var(--start);
+}
+.mapKey svg {
+  color: var(--edge);
+}
+.mapViewport {
+  position: absolute;
+  inset: 58px 0 57px;
+  display: grid;
+  place-items: center;
+}
+.mapSurface,
+.mapScene,
+.graphEdges {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mapSurface {
+  cursor: grab;
+}
+.mapSurface:active {
+  cursor: grabbing;
+}
+.graphEdges {
+  overflow: visible;
+  pointer-events: none;
+}
+.mapNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 100px;
+  border: 1.6px solid var(--edge);
+  background: var(--node);
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 650;
+  touch-action: none;
+  color: var(--ink);
+  transition: box-shadow 0.15s;
+}
+.mapNode:hover,
+.mapNode:focus-visible {
+  z-index: 2;
+  color: var(--ink);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--edge) 16%, transparent);
+}
+.mapNode:not(.docTag) span {
+  color: var(--ink);
+  position: absolute;
+  top: calc(100% + 5px);
+  line-height: 1.18;
+  font-size: 13px;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.mapNode:not(.docTag).above span {
+  top: auto;
+  bottom: calc(100% + 5px);
+}
+.mapNode:not(.docTag) span {
+  width: max-content;
+  background: var(--board);
+  box-shadow: 0 0 0 1px var(--board);
+  border-radius: 4px;
+}
+.graphModes button[aria-pressed='false']:hover {
+  color: var(--edge);
+  background: var(--board);
+}
+.mapNode span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.mapNode:not(.docTag):is(:focus-visible, :hover) span {
+  display: block;
+  background: var(--board);
+  border-radius: 4px;
+}
+.mapNode:is(.sourceNode, .routeNode, .endNode) {
+  background: var(--edge);
+  color: var(--node);
+  font-weight: 700;
+}
+.mapNode.sourceNode:not(.docTag) {
+  background: var(--start);
+  border-color: var(--start);
+  color: white;
+}
+.mapNode.endNode {
+  outline: 1.5px solid var(--edge);
+  outline-offset: 3px;
+}
+.mapNode.faintNode {
+  background: var(--faint);
+  border: 0;
+}
+.mapNode.faintNode span {
+  color: var(--muted);
+  font-weight: 500;
+}
+.mapNode.docTag {
+  border-radius: 10px;
+  padding: 0 10px;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+.docTag svg,
+.graphLink svg {
+  flex-shrink: 0;
+}
+.docTag.sourceNode::after {
+  content: '';
+  height: 9px;
+  width: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.graphSource,
+.graphDestination,
+.graphSummary,
+.graphLink {
+  justify-content: space-between;
+}
+.graph aside {
+  padding-top: 10px;
+}
+.graph aside label,
+.graphSummary strong {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0;
+}
+.graphSource span,
+.graph aside p,
+.graphPager {
+  font-size: 14px;
+  color: var(--muted);
+}
+.graph aside p {
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.graph aside p[role='alert'] {
+  color: var(--sun);
+}
+.graph aside select {
+  margin-top: 10px;
+  padding: 12px;
+}
+.graph aside .textAction {
+  font-size: 15px;
+}
+.graphDestination,
+.graphSummary {
+  border-top: 1px solid var(--line);
+  margin-top: 26px;
+  padding-top: 22px;
+}
+.graphSummary {
+  margin-bottom: 12px;
+}
+.graphLink {
+  width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--teal);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.graphLink:hover,
+.graphSteps .step:hover {
+  color: var(--sun);
+}
+.graphPager {
+  gap: 8px;
+  font-size: 13px;
+  justify-content: center;
+}
+.graphPager button {
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+}
+.graphSteps {
+  padding-left: 4px;
+}
+.graphSteps li {
+  position: relative;
+  animation: step 0.3s backwards;
+}
+.graphSteps li:not(:last-child)::before {
+  position: absolute;
+  content: '';
+  width: 2px;
+  background: var(--edge);
+  left: 31px;
+  top: 50%;
+  height: 100%;
+}
+.step {
+  position: relative;
+  gap: 6px;
+  color: var(--ink);
+  min-height: 56px;
+  font-size: 15px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+}
+.step span {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  margin: 0 auto;
+  height: 32px;
+  padding: 0 5px;
+  font-weight: 650;
+  border-radius: 100px;
+  background: var(--edge);
+  color: var(--node);
+  font-size: 13px;
+}
+.step span.first {
+  background: var(--start);
+  color: white;
+}
+.step span.last {
+  outline: 1.5px solid var(--edge);
+  outline-offset: 2px;
+}
+@media (max-width: 940px) {
+  .graph {
+    grid-template-columns: 1fr;
+  }
+  .graph aside {
+    padding-top: 0;
+  }
+}
+@media (max-width: 600px) {
+  .mapTop,
+  .mapBottom {
+    left: 10px;
+    right: 10px;
+  }
+  .mapTop {
+    top: 10px;
+  }
+  .mapBottom {
+    bottom: -39px;
+  }
+  .mapViewport {
+    inset: 49px 0;
+  }
+  .map {
+    height: 510px;
+  }
+  .map:not(.expanded):has(.docTag) {
+    height: 395px;
+  }
+  .map:not(.expanded):has(.mapNode:nth-of-type(13)) {
+    height: 645px;
+  }
+  .graphModes button,
+  .mapKey {
+    font-size: 12px;
+  }
+  .graphModes button {
+    padding: 0 10px;
+  }
+  .mapNode,
+  .mapNode.docTag {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .mapNode.docTag {
+    padding: 0 6px;
+  }
+  .mapNode:not(.docTag) span {
+    font-size: 11px;
+  }
+  .mapKey span:first-child:not(:only-child) {
+    display: none;
+  }
+  .graph aside select {
+    font-size: 16px;
+  }
+  .graphSource span {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .graphSteps li {
+    animation: none;
+  }
+}
